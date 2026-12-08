@@ -312,7 +312,9 @@ Add `VOICE_MODEL` or `FEEDBACK_MODEL` in Script properties with the new model na
 
 It is the answer for students who have used up their voice calls, and it is linked from the course as a Sprint 1 activity ("Practise your selling meeting with AI").
 
-The file has two parts: instructions for students, and the prompt itself (everything between the lines). Note that the current version of the prompt is written for students in South Africa (for example it mentions rand and spaza shops). For other countries, change those few details before sharing it.
+The file has two parts: instructions for students, and the prompt itself (everything between the lines). Like the voice tool, the prompt works for any country. The AI first asks six short questions, one of which is where the customer is. It then makes up a customer who fits that country, with a local name, local places, the local currency and the everyday English used there, and it can follow a founder who mixes in another language.
+
+The version of the prompt shown to the December 2026 Revenue Accelerator students (on Campus and in a shared document) is an earlier one written for South Africa. It mentions rand and spaza shops and asks five questions instead of six. The version in this repository is the newer, country-neutral one.
 
 ---
 
