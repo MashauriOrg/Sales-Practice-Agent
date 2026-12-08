@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Sales practice line · Mashauri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Mashauri Brand System v1.0 tokens */
+:root {
+  --red:#cd1d31; --red-deep:#a8121f; --red-wash:#fde8eb;
+  --ink:#0e0e10; --charcoal:#1a1a1d; --slate:#3a3a40; --steel:#6b6b73; --line:#8a8a92;
+  --pebble:#b8b8be; --mist:#e5e5e9; --fog:#f1f1f4; --paper:#fafafa; --white:#ffffff;
+  --green:#1d6b3a; --green-wash:#e6f2ea; --amber:#8a5a00; --amber-wash:#fdf3dc;
+  --display:"Inter Tight","Inter","Helvetica Neue",Arial,sans-serif;
+  --sans:"Inter","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SF Mono",ui-monospace,monospace;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--paper); color: var(--slate); font-family: var(--sans); font-size: 16px; line-height: 1.55; }
+a { color: var(--red); }
+:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+.wrap { max-width: 860px; margin: 0 auto; padding-inline: 20px; }
+.hero { background: var(--charcoal); position: relative; overflow: hidden; }
+.hero::after { content: ""; position: absolute; top: 0; right: 0; border-top: 72px solid var(--red); border-left: 72px solid transparent; }
+.hero .wrap { padding-block: 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.kicker { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--pebble); }
+.hero h1 { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(28px, 6vw, 38px); line-height: 1.1; letter-spacing: -.02em; color: var(--white); }
+.hero p { margin: 0; color: var(--mist); font-size: 17px; max-width: 44em; }
+main.wrap { padding-block: 26px 64px; display: flex; flex-direction: column; gap: 22px; }
+h2 { margin: 0; font-family: var(--display); font-size: 24px; font-weight: 800; color: var(--ink); line-height: 1.2; }
+h3 { margin: 0; font-family: var(--display); font-size: 18px; font-weight: 700; color: var(--ink); }
+p { margin: 0; }
+.muted { color: var(--steel); font-size: 14px; }
+.eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0; }
+.card { background: var(--white); border: 1px solid var(--mist); border-radius: 14px; padding: clamp(18px, 3.5vw, 26px); display: flex; flex-direction: column; gap: 14px; }
+.note { background: var(--fog); border-radius: 8px; padding: 12px 16px; font-size: 15px; }
+.note.warn { background: var(--amber-wash); color: #4a3200; }
+.note.bad { background: var(--red-wash); color: var(--red-deep); }
+.note.good { background: var(--green-wash); color: var(--green); }
+label { font-weight: 600; color: var(--ink); display: block; margin-bottom: 4px; }
+.hint { font-weight: 400; color: var(--steel); font-size: 14px; display: block; margin-top: 2px; }
+input[type=text], textarea, select { width: 100%; font: 16px var(--sans); color: var(--ink); padding: 10px 12px; border: 1px solid var(--pebble); border-radius: 8px; background: var(--white); }
+textarea { min-height: 72px; resize: vertical; }
+.row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }
+.choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.choices label { font-weight: 500; display: inline-flex; gap: 8px; align-items: center; border: 1px solid var(--mist); border-radius: 999px; padding: 6px 14px; cursor: pointer; margin: 0; background: var(--white); }
+.choices input { accent-color: var(--red); }
+.choices label:has(input:checked) { border-color: var(--red); background: var(--red-wash); color: var(--red-deep); }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 20px; border-radius: 8px; font: 600 16px var(--sans); cursor: pointer; border: 1px solid var(--pebble); background: var(--white); color: var(--ink); }
+.btn:hover { background: var(--fog); }
+.btn.primary { border: 0; background: var(--red); color: var(--white); }
+.btn.primary:hover { background: var(--red-deep); }
+.btn:disabled { opacity: .5; cursor: not-allowed; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+.hidden { display: none !important; }
+ol.steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
+
+/* Call screen */
+.callbox { background: var(--charcoal); color: var(--mist); border-radius: 14px; padding: 24px; display: flex; flex-direction: column; gap: 18px; align-items: center; text-align: center; }
+.callbox h2 { color: var(--white); }
+.people { display: flex; gap: 40px; justify-content: center; align-items: flex-end; }
+.person { display: flex; flex-direction: column; align-items: center; gap: 8px; font-family: var(--mono); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--pebble); }
+.dot { width: 84px; height: 84px; border-radius: 50%; background: var(--slate); display: grid; place-items: center; font: 800 28px var(--display); color: var(--white); transition: transform .08s linear, box-shadow .08s linear; }
+.person.cust .dot { background: var(--red); }
+.timer { font-family: var(--mono); font-size: 28px; color: var(--white); }
+.status { font-size: 15px; color: var(--mist); min-height: 1.5em; }
+.transcript { display: flex; flex-direction: column; gap: 8px; max-height: 360px; overflow-y: auto; padding: 4px; }
+.bubble { max-width: 85%; padding: 8px 12px; border-radius: 12px; font-size: 15px; line-height: 1.45; }
+.bubble.you { align-self: flex-end; background: var(--fog); color: var(--ink); border-bottom-right-radius: 4px; }
+.bubble.customer { align-self: flex-start; background: var(--red-wash); color: var(--ink); border-bottom-left-radius: 4px; }
+.bubble .who { display: block; font-family: var(--mono); font-size: 10px; letter-spacing: .12em; text-transform: uppercase; color: var(--steel); margin-bottom: 2px; }
+
+/* Feedback */
+.outcome { font: 800 22px var(--display); color: var(--ink); }
+.steprow { border-top: 1px solid var(--mist); padding-top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.steprow:first-child { border-top: 0; padding-top: 0; }
+.rating { display: inline-block; font-family: var(--mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+.r-well { background: var(--green-wash); color: var(--green); }
+.r-part { background: var(--amber-wash); color: var(--amber); }
+.r-miss { background: var(--red-wash); color: var(--red-deep); }
+.try { background: var(--fog); border-left: 3px solid var(--red); padding: 8px 12px; border-radius: 0 8px 8px 0; }
+footer { border-top: 1px solid var(--mist); }
+footer .wrap { padding-block: 20px 32px; font-size: 14px; color: var(--steel); }
+</style>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">Mashauri · Prototype</div>
+    <h1>Sales practice line</h1>
+    <p>Practise a selling meeting out loud with an AI customer before you do it for real. Tell it about your customer, have the conversation, and get feedback on the five steps of a selling meeting.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ============ STEP 1: BRIEF ============ -->
+  <section id="screen-brief" class="card">
+    <p class="eyebrow">Step 1 of 3</p>
+    <h2>Tell the AI customer who to be</h2>
+    <p>The more real your answers, the more real the practice. Use the real customer and the idea you are testing at the moment.</p>
+
+    <div id="demoNote" class="note warn hidden"><strong>Demo mode.</strong> No AI is connected. The call plays a short pretend conversation so you can see how the page works.</div>
+    <div id="setupNote" class="note bad hidden"><strong>Not connected yet.</strong> This page has no server address. Add the web app address from README.md to <code>API_URL</code> in the page, or open the page with <code>?api=</code> followed by the address. Add <code>?demo=1</code> to try the demo.</div>
+
+    <form id="briefForm" class="card" style="padding:0;border:0" autocomplete="on">
+      <div class="row">
+        <div><label for="team">Team name</label><input type="text" id="team" required maxlength="80" placeholder="For example, Flat Feast"></div>
+        <div><label for="email">Your email <span class="hint">The one you use for the programme. It keeps count of your calls.</span></label><input type="email" id="email" required maxlength="120" autocomplete="email"></div>
+        <div id="codeWrap" class="hidden"><label for="code">Access code <span class="hint">From your Mashauri team.</span></label><input type="text" id="code" maxlength="40"></div>
+      </div>
+      <div class="row">
+        <div><label for="country">Where is your customer? <span class="hint">The customer will speak and behave like someone from there.</span></label>
+          <select id="country">
+            <option value="the United Kingdom">United Kingdom</option>
+            <option value="India">India</option>
+            <option value="Ireland">Ireland</option>
+            <option value="the United States">United States</option>
+            <option value="Canada">Canada</option>
+            <option value="Australia">Australia</option>
+            <option value="South Africa">South Africa</option>
+            <option value="Kenya">Kenya</option>
+            <option value="Nigeria">Nigeria</option>
+            <option value="Ghana">Ghana</option>
+            <option value="Uganda">Uganda</option>
+            <option value="Singapore">Singapore</option>
+            <option value="other">Somewhere else</option>
+          </select></div>
+        <div id="countryOtherWrap" class="hidden"><label for="countryOther">Which country?</label><input type="text" id="countryOther" maxlength="60"></div>
+      </div>
+      <div><label for="product">What are you selling? <span class="hint">One or two sentences, in plain words.</span></label>
+        <textarea id="product" required maxlength="600" placeholder="A box of five ready-made meals, delivered to your flat on Sunday."></textarea></div>
+      <div><label for="price">What is the price? <span class="hint">Include what is included, a deposit, or a pilot if you offer one.</span></label>
+        <input type="text" id="price" maxlength="200" placeholder="£25 a box, with a £5 deposit to reserve (use your local currency)"></div>
+      <div><label for="customer">Who is the customer? <span class="hint">Their role, age, situation and where you meet them.</span></label>
+        <textarea id="customer" required maxlength="600" placeholder="A second-year university student in shared accommodation, on a tight monthly budget, who cooks for themselves."></textarea></div>
+      <div><label for="problem">What problem do you think they have? <span class="hint">Your hypothesis. The AI will only reveal it if you ask good questions.</span></label>
+        <textarea id="problem" maxlength="600" placeholder="They run out of food money in the last week of the month and spend too much on takeaways."></textarea></div>
+      <div><label for="objections">Which objections are you worried about? <span class="hint">Separate them with commas or new lines.</span></label>
+        <textarea id="objections" maxlength="800" placeholder="It is too expensive. I can cook myself. I don't trust a new business with my money."></textarea></div>
+      <div><label for="context">Anything else the customer should know? <span class="hint">Optional. For example, what they use today, or who else decides.</span></label>
+        <textarea id="context" maxlength="600"></textarea></div>
+
+      <div><label>How hard should the customer be?</label>
+        <div class="choices">
+          <label><input type="radio" name="difficulty" value="friendly"> Friendly</label>
+          <label><input type="radio" name="difficulty" value="realistic" checked> Realistic</label>
+          <label><input type="radio" name="difficulty" value="tough"> Tough</label>
+        </div></div>
+      <div class="row">
+        <div><label>Where does it happen?</label>
+          <div class="choices">
+            <label><input type="radio" name="setting" value="meeting" checked> Face to face</label>
+            <label><input type="radio" name="setting" value="phone"> Phone call</label>
+          </div></div>
+        <div><label for="voice">Customer's voice</label>
+          <select id="voice">
+            <option value="marin">Voice 1 (female)</option>
+            <option value="meridian">Voice 2 (male)</option>
+            <option value="halo">Voice 3 (female, British)</option>
+            <option value="vesper">Voice 4 (male, British)</option>
+            <option value="nira">Voice 5 (female, Hindi speaker)</option>
+          </select></div>
+      </div>
+      <div id="briefError" class="note bad hidden"></div>
+      <div class="actions"><button class="btn primary" type="submit">Next: get ready for the call</button></div>
+    </form>
+  </section>
+
+  <!-- ============ STEP 2: READY ============ -->
+  <section id="screen-ready" class="card hidden">
+    <p class="eyebrow">Step 2 of 3</p>
+    <h2>Before you start</h2>
+    <ul>
+      <li>Use headphones if you can, and find a quiet spot. The customer can hear you the whole time, so you can interrupt each other like a real conversation.</li>
+      <li>Your browser will ask to use your microphone. Please allow it.</li>
+      <li>The call lasts up to <strong><span class="maxMin">8</span> minutes</strong>. You can end it sooner.</li>
+      <li>Each person has <strong><span class="perLimit">2</span> voice practice calls</strong> in total, because each call costs money. A call counts as soon as it connects, so get ready before you press Start. For extra practice, use the free copy-and-paste prompt in your own AI app as often as you like.</li>
+      <li>You start the selling meeting. The customer will just say hello.</li>
+    </ul>
+    <h3>The five steps you will get feedback on</h3>
+    <ol class="steps">
+      <li><strong>Go and see them.</strong> Say in one sentence why you are there.</li>
+      <li><strong>Find out what their problem is.</strong> Ask about the last time it happened and what it cost them.</li>
+      <li><strong>Refine the idea.</strong> Adjust your offer if their problem is different from what you expected.</li>
+      <li><strong>Present the solution.</strong> Use their words, and say the price clearly.</li>
+      <li><strong>Ask them to buy.</strong> Ask for a payment, deposit, pre-order or pilot, then stop talking.</li>
+    </ol>
+    <div id="readyError" class="note bad hidden"></div>
+    <div class="actions">
+      <button id="startBtn" class="btn primary" type="button">Start the call</button>
+      <button id="backBtn" class="btn" type="button">Change the brief</button>
+    </div>
+  </section>
+
+  <!-- ============ CALL ============ -->
+  <section id="screen-call" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+    <div class="callbox">
+      <h2 id="callTitle">Calling your customer…</h2>
+      <div class="people">
+        <div class="person cust"><div class="dot" id="dotCust">C</div>Customer</div>
+        <div class="person you"><div class="dot" id="dotYou" style="font-size:20px">You</div>You</div>
+      </div>
+      <div class="timer" id="timer">0:00</div>
+      <div class="status" id="status">Connecting…</div>
+      <div class="actions" style="justify-content:center">
+        <button id="endBtn" class="btn primary" type="button" disabled>End the call and get feedback</button>
+        <button id="capBtn" class="btn" type="button">Hide what is being said</button>
+      </div>
+    </div>
+    <div class="card" id="liveCard">
+      <h3>What is being said</h3>
+      <p class="muted">This is written down by speech recognition, so it will have small mistakes. It is what the feedback is based on.</p>
+      <div class="transcript" id="liveTranscript"></div>
+    </div>
+  </section>
+
+  <!-- ============ STEP 3: FEEDBACK ============ -->
+  <section id="screen-feedback" class="hidden" style="display:flex;flex-direction:column;gap:16px">
+    <div class="card">
+      <p class="eyebrow">Step 3 of 3</p>
+      <h2>Your feedback</h2>
+      <div id="fbLoading" class="note">Your coach is reading the conversation. This usually takes 10 to 30 seconds…</div>
+      <div id="fbError" class="note bad hidden"></div>
+      <div id="callsLeftNote" class="note hidden"></div>
+      <div id="fbBody" class="hidden" style="display:flex;flex-direction:column;gap:14px"></div>
+      <div class="actions">
+        <button id="againBtn" class="btn primary" type="button">Practise again</button>
+        <button id="editBtn" class="btn" type="button">Change the brief</button>
+        <button id="saveBtn" class="btn" type="button">Save feedback and transcript</button>
+      </div>
+    </div>
+    <div class="card">
+      <h3>The conversation</h3>
+      <div class="transcript" id="finalTranscript" style="max-height:none"></div>
+    </div>
+  </section>
+
+</main>
+<footer><div class="wrap">Mashauri · Sales practice line (prototype). The customer is an AI and can make mistakes. Your conversation is sent to OpenAI to run the call and write the feedback. Please do not share personal details you would not want stored.</div></footer>
+
+<script>
+(function () {
+  'use strict';
+
+  /* Paste the Apps Script web app address here (ends in /exec). */
+  var API_URL = ''; // Paste your Apps Script web app address here (it ends in /exec). See README.md, step 6.
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('api')) API_URL = params.get('api');
+  var DEMO = params.get('demo') === '1';
+  var STORE = 'mashauri-sales-practice-brief-v1';
+
+  var $ = function (id) { return document.getElementById(id); };
+  var screens = ['brief', 'ready', 'call', 'feedback'];
+  function show(name) {
+    screens.forEach(function (s) { $('screen-' + s).classList.toggle('hidden', s !== name); });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function err(box, msg) { box.textContent = msg; box.classList.toggle('hidden', !msg); }
+
+  var maxMinutes = 8, perLimit = 2, callsLeft = null;
+  var needsCode = false;
+
+  /* ---------- Startup: check the server ---------- */
+  if (DEMO) { $('demoNote').classList.remove('hidden'); maxMinutes = 1; }
+  else if (!API_URL) { $('setupNote').classList.remove('hidden'); }
+  else {
+    fetch(API_URL).then(function (r) { return r.json(); }).then(function (d) {
+      if (d && d.ok) {
+        needsCode = !!d.needsCode; maxMinutes = d.maxMinutes || maxMinutes; perLimit = d.perStudentLimit || perLimit;
+        $('codeWrap').classList.toggle('hidden', !needsCode);
+        setMax();
+      }
+    }).catch(function () { /* checked again when the call starts */ });
+  }
+  function setMax() {
+    Array.prototype.forEach.call(document.querySelectorAll('.maxMin'), function (e) { e.textContent = maxMinutes; });
+    Array.prototype.forEach.call(document.querySelectorAll('.perLimit'), function (e) { e.textContent = perLimit; });
+  }
+  setMax();
+
+  /* ---------- Brief ---------- */
+  var fields = ['team', 'email', 'code', 'country', 'countryOther', 'product', 'price', 'customer', 'problem', 'objections', 'context', 'voice'];
+  function readBrief() {
+    var b = {};
+    fields.forEach(function (f) { b[f] = $(f).value.trim(); });
+    b.difficulty = (document.querySelector('input[name=difficulty]:checked') || {}).value || 'realistic';
+    b.setting = (document.querySelector('input[name=setting]:checked') || {}).value || 'meeting';
+    b.customerCountry = b.country === 'other' ? (b.countryOther || 'the United Kingdom') : b.country;
+    return b;
+  }
+  function loadBrief() {
+    try {
+      var b = JSON.parse(localStorage.getItem(STORE) || 'null');
+      if (!b) return;
+      fields.forEach(function (f) { if (b[f] != null) $(f).value = b[f]; });
+      ['difficulty', 'setting'].forEach(function (n) {
+        var el = document.querySelector('input[name=' + n + '][value="' + b[n] + '"]'); if (el) el.checked = true;
+      });
+    } catch (e) {}
+  }
+  loadBrief();
+  var voiceTouched = false;
+  $('voice').addEventListener('change', function () { voiceTouched = true; });
+  function syncCountry() {
+    var c = $('country').value;
+    $('countryOtherWrap').classList.toggle('hidden', c !== 'other');
+    if (!voiceTouched) $('voice').value = c === 'the United Kingdom' || c === 'Ireland' ? 'halo' : 'marin';
+  }
+  $('country').addEventListener('change', syncCountry);
+  if (!localStorage.getItem(STORE)) syncCountry(); else $('countryOtherWrap').classList.toggle('hidden', $('country').value !== 'other');
+
+  var brief = null;
+  $('briefForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    brief = readBrief();
+    if (!brief.team || !brief.email || !brief.product || !brief.customer) { err($('briefError'), 'Please fill in your team name, your email, what you sell and who the customer is.'); return; }
+    if (needsCode && !brief.code) { err($('briefError'), 'Please type the access code from your Mashauri team.'); return; }
+    err($('briefError'), '');
+    try { localStorage.setItem(STORE, JSON.stringify(brief)); } catch (e2) {}
+    err($('readyError'), '');
+    show('ready');
+  });
+  $('backBtn').onclick = function () { show('brief'); };
+  $('editBtn').onclick = function () { show('brief'); };
+  $('againBtn').onclick = function () { err($('readyError'), ''); show('ready'); };
+
+  /* ---------- Transcript ---------- */
+  var frags = [];      // {who, text, t}
+  var liveLast = null; // last bubble element
+  function addFrag(who, text, t) {
+    if (!text) return;
+    frags.push({ who: who, text: text, t: typeof t === 'number' ? t : frags.length * 10 });
+    var box = $('liveTranscript');
+    if (!liveLast || liveLast.dataset.who !== who) {
+      liveLast = document.createElement('div');
+      liveLast.className = 'bubble ' + who; liveLast.dataset.who = who;
+      liveLast.innerHTML = '<span class="who">' + (who === 'you' ? 'You' : 'Customer') + '</span><span class="txt"></span>';
+      box.appendChild(liveLast);
+    }
+    liveLast.querySelector('.txt').textContent += text;
+    box.scrollTop = box.scrollHeight;
+    if (who === 'customer') pulse('dotCust'); else pulse('dotYou');
+  }
+  function finalTurns() {
+    var sorted = frags.slice().sort(function (a, b) { return a.t - b.t; });
+    var turns = [];
+    sorted.forEach(function (f) {
+      var last = turns[turns.length - 1];
+      if (last && last.who === f.who) last.text += f.text; else turns.push({ who: f.who, text: f.text });
+    });
+    turns.forEach(function (t) { t.text = t.text.replace(/\s+/g, ' ').trim(); });
+    return turns.filter(function (t) { return t.text; });
+  }
+  function renderTurns(box, turns) {
+    box.innerHTML = turns.map(function (t) {
+      return '<div class="bubble ' + t.who + '"><span class="who">' + (t.who === 'you' ? 'You' : 'Customer') + '</span>' + esc(t.text) + '</div>';
+    }).join('') || '<p class="muted">Nothing was recorded.</p>';
+  }
+  $('capBtn').onclick = function () {
+    var hidden = $('liveCard').classList.toggle('hidden');
+    this.textContent = hidden ? 'Show what is being said' : 'Hide what is being said';
+  };
+
+  /* ---------- Voice level rings ---------- */
+  var pulses = {};
+  function pulse(id) { pulses[id] = Date.now(); }
+  var audioCtx = null, analysers = [];
+  function watchLevel(stream, dotId) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var src = audioCtx.createMediaStreamSource(stream);
+      var an = audioCtx.createAnalyser(); an.fftSize = 512; src.connect(an);
+      analysers.push({ an: an, dot: dotId, buf: new Uint8Array(an.fftSize) });
+    } catch (e) {}
+  }
+  function drawLevels() {
+    analysers.forEach(function (a) {
+      a.an.getByteTimeDomainData(a.buf);
+      var peak = 0; for (var i = 0; i < a.buf.length; i++) peak = Math.max(peak, Math.abs(a.buf[i] - 128));
+      var lvl = Math.min(1, peak / 50);
+      var el = $(a.dot); el.style.transform = 'scale(' + (1 + lvl * 0.25) + ')';
+      el.style.boxShadow = '0 0 0 ' + Math.round(lvl * 14) + 'px rgba(205,29,49,.25)';
+    });
+    ['dotCust', 'dotYou'].forEach(function (id) {
+      if (analysers.some(function (a) { return a.dot === id; })) return;
+      var on = Date.now() - (pulses[id] || 0) < 400;
+      $(id).style.transform = on ? 'scale(1.12)' : 'scale(1)';
+    });
+    if (inCall) requestAnimationFrame(drawLevels);
+  }
+
+  /* ---------- The call ---------- */
+  var pc = null, dc = null, mic = null, audioEl = null;
+  var inCall = false, started = 0, timerId = null, sessionId = null, usageSeconds = 0, closing = false;
+
+  function setStatus(s) { $('status').textContent = s; }
+  function tick() {
+    var s = Math.floor((Date.now() - started) / 1000);
+    var left = maxMinutes * 60 - s;
+    $('timer').textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+    if (left === 60) setStatus('One minute left. Now is a good time to ask them to buy.');
+    if (left <= 0) endCall('Time is up.');
+  }
+
+  function serverBrief() { var b = Object.assign({}, brief); b.country = brief.customerCountry; return b; }
+  function post(body) {
+    return fetch(API_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json(); });
+  }
+
+  $('startBtn').onclick = function () {
+    if (!DEMO && !API_URL) { err($('readyError'), 'This page is not connected to the practice server yet. See the note at the top of step 1.'); return; }
+    startCall().catch(function (e) {
+      cleanup();
+      show('ready');
+      err($('readyError'), friendly(e));
+    });
+  };
+
+  function friendly(e) {
+    var m = (e && e.message) || String(e);
+    if (/Permission|NotAllowed/i.test(m)) return 'Your browser did not allow the microphone. Allow microphone access for this page and try again.';
+    if (/NotFound|Requested device/i.test(m)) return 'No microphone was found. Plug in a headset or use a phone, and try again.';
+    if (/Failed to fetch|NetworkError/i.test(m)) return 'The practice server could not be reached. Check your internet connection and try again.';
+    return m;
+  }
+
+  function resetCallScreen() {
+    frags = []; liveLast = null; usageSeconds = 0; sessionId = null; closing = false;
+    $('liveTranscript').innerHTML = '';
+    $('timer').textContent = '0:00';
+    $('callTitle').textContent = 'Calling your customer…';
+    $('endBtn').disabled = true;
+  }
+
+  function startCall() {
+    resetCallScreen();
+    show('call');
+    inCall = true;
+    requestAnimationFrame(drawLevels);
+    if (DEMO) return demoCall();
+
+    setStatus('Asking for your microphone…');
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then(function (stream) {
+      mic = stream;
+      watchLevel(mic, 'dotYou');
+      pc = new RTCPeerConnection();
+      audioEl = new Audio(); audioEl.autoplay = true;
+      pc.addEventListener('track', function (ev) {
+        var ms = new MediaStream([ev.track]);
+        audioEl.srcObject = ms;
+        audioEl.play().catch(function () { setStatus('Tap anywhere on the page if you cannot hear the customer.'); });
+        watchLevel(ms, 'dotCust');
+      });
+      mic.getAudioTracks().forEach(function (t) { pc.addTrack(t, mic); });
+      dc = pc.createDataChannel('oai-events');
+      dc.addEventListener('message', function (m) { onEvent(JSON.parse(m.data)); });
+      dc.addEventListener('close', function () { if (inCall && !closing) endCall('The call was disconnected.'); });
+      return pc.createOffer();
+    }).then(function (offer) {
+      return pc.setLocalDescription(offer);
+    }).then(function () {
+      setStatus('Connecting…');
+      return waitIce(pc);
+    }).then(function () {
+      return post({ action: 'session', code: brief.code, brief: serverBrief(), sdp: pc.localDescription.sdp });
+    }).then(function (res) {
+      if (!res || !res.ok) throw new Error((res && res.error) || 'The call could not be started.');
+      sessionId = res.sessionId; maxMinutes = res.maxMinutes || maxMinutes;
+      if (typeof res.callsLeft === 'number') callsLeft = res.callsLeft;
+      setMax();
+      return pc.setRemoteDescription({ type: 'answer', sdp: res.sdp });
+    }).then(function () {
+      setStatus('Ringing…');
+    });
+  }
+
+  function waitIce(conn) {
+    if (conn.iceGatheringState === 'complete') return Promise.resolve();
+    return new Promise(function (resolve) {
+      var t = setTimeout(resolve, 4000); // go ahead with what we have
+      conn.addEventListener('icegatheringstatechange', function () {
+        if (conn.iceGatheringState === 'complete') { clearTimeout(t); resolve(); }
+      });
+    });
+  }
+
+  function onEvent(ev) {
+    switch (ev.type) {
+      case 'session.started':
+        $('callTitle').textContent = 'You are on the call';
+        setStatus('Your customer is listening. You lead the meeting.');
+        $('endBtn').disabled = false;
+        started = Date.now(); timerId = setInterval(tick, 1000);
+        break;
+      case 'session.input_transcript.delta':
+        addFrag('you', ev.delta, ev.start_ms); break;
+      case 'session.output_transcript.delta':
+        addFrag('customer', ev.delta, ev.start_ms); break;
+      case 'session.usage.updated':
+        if (ev.usage && ev.usage.seconds) usageSeconds = ev.usage.seconds; break;
+      case 'session.closed':
+        if (ev.usage && ev.usage.seconds) usageSeconds = ev.usage.seconds;
+        finishCall(); break;
+      case 'error':
+        console.warn('Live session error', ev.error);
+        break;
+      default:
+        break;
+    }
+  }
+
+  $('endBtn').onclick = function () { endCall(); };
+
+  function endCall(reason) {
+    if (!inCall || closing) return;
+    closing = true;
+    $('endBtn').disabled = true;
+    setStatus((reason ? reason + ' ' : '') + 'Ending the call…');
+    if (DEMO) { finishCall(); return; }
+    try { if (dc && dc.readyState === 'open') dc.send(JSON.stringify({ type: 'session.close' })); } catch (e) {}
+    setTimeout(finishCall, 6000); // if the closing message never comes
+  }
+
+  function cleanup() {
+    inCall = false;
+    clearInterval(timerId); timerId = null;
+    if (demoTimer) { clearTimeout(demoTimer); demoTimer = null; }
+    try { mic && mic.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    try { dc && dc.close(); } catch (e) {}
+    try { pc && pc.close(); } catch (e) {}
+    if (audioEl) { audioEl.srcObject = null; }
+    analysers = []; mic = pc = dc = audioEl = null;
+    ['dotCust', 'dotYou'].forEach(function (id) { $(id).style.transform = ''; $(id).style.boxShadow = ''; });
+  }
+
+  var finished = false;
+  function finishCall() {
+    if (!inCall) return;
+    var seconds = usageSeconds || Math.round((Date.now() - started) / 1000);
+    cleanup();
+    var turns = finalTurns();
+    lastTurns = turns;
+    renderTurns($('finalTranscript'), turns);
+    var cl = $('callsLeftNote');
+    if (callsLeft !== null) {
+      cl.textContent = callsLeft > 0 ? 'You have ' + callsLeft + ' voice practice call' + (callsLeft === 1 ? '' : 's') + ' left. Read the feedback and try the free copy-and-paste prompt before you use it.'
+                                     : 'That was your last voice practice call. Keep practising as often as you like with the free copy-and-paste prompt in your own AI app.';
+      cl.classList.remove('hidden');
+    } else cl.classList.add('hidden');
+    show('feedback');
+    getFeedback(turns, seconds);
+  }
+
+  /* ---------- Feedback ---------- */
+  var lastTurns = [], lastFeedback = null;
+  function getFeedback(turns, seconds) {
+    $('fbLoading').classList.remove('hidden');
+    $('fbBody').classList.add('hidden');
+    err($('fbError'), '');
+    lastFeedback = null;
+    if (!turns.some(function (t) { return t.who === 'you'; })) {
+      $('fbLoading').classList.add('hidden');
+      err($('fbError'), 'We did not pick up anything you said, so there is no feedback this time. Check that your microphone works and try again.');
+      return;
+    }
+    var p = DEMO ? demoFeedback() : post({ action: 'feedback', code: brief.code, brief: serverBrief(), transcript: turns, seconds: seconds, sessionId: sessionId });
+    p.then(function (res) {
+      $('fbLoading').classList.add('hidden');
+      if (!res || !res.ok) throw new Error((res && res.error) || 'The feedback could not be written.');
+      if (res.feedback) { lastFeedback = res.feedback; renderFeedback(res.feedback); }
+      else { lastFeedback = res.feedbackText; $('fbBody').innerHTML = '<p>' + esc(res.feedbackText) + '</p>'; $('fbBody').classList.remove('hidden'); }
+    }).catch(function (e) {
+      $('fbLoading').classList.add('hidden');
+      err($('fbError'), friendly(e));
+    });
+  }
+
+  function ratingClass(r) { return r === 'Done well' ? 'r-well' : r === 'Partly done' ? 'r-part' : 'r-miss'; }
+  function renderFeedback(f) {
+    var h = '';
+    h += '<p class="eyebrow">Result</p><div class="outcome">' + esc(f.sale_outcome) + '</div>';
+    h += '<p>' + esc(f.overall_summary) + '</p>';
+    if (f.best_moment) h += '<div class="note good"><strong>What went well:</strong> ' + esc(f.best_moment) + '</div>';
+    h += '<h3>The five steps</h3><div style="display:flex;flex-direction:column;gap:12px">';
+    (f.steps || []).forEach(function (s) {
+      h += '<div class="steprow"><div><strong>' + esc(s.step) + '</strong><span class="rating ' + ratingClass(s.rating) + '">' + esc(s.rating) + '</span></div>' +
+           '<p>' + esc(s.what_happened) + '</p><div class="try"><strong>Next time:</strong> ' + esc(s.try_next_time) + '</div></div>';
+    });
+    h += '</div>';
+    if (f.objections && f.objections.length) {
+      h += '<h3>Objections</h3><div style="display:flex;flex-direction:column;gap:12px">';
+      f.objections.forEach(function (o) {
+        h += '<div class="steprow"><strong>"' + esc(o.objection) + '"</strong><p>' + esc(o.how_you_handled_it) + '</p>' +
+             '<div class="try"><strong>A stronger answer:</strong> ' + esc(o.a_stronger_answer) + '</div></div>';
+      });
+      h += '</div>';
+    }
+    if (f.top_three && f.top_three.length) {
+      h += '<h3>Three things to do next time</h3><ol class="steps">' + f.top_three.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ol>';
+    }
+    $('fbBody').innerHTML = h;
+    $('fbBody').classList.remove('hidden');
+  }
+
+  $('saveBtn').onclick = function () {
+    var L = [];
+    L.push('Mashauri sales practice: ' + (brief && brief.team || ''));
+    L.push(new Date().toLocaleString('en-GB'));
+    L.push('Selling: ' + (brief && brief.product || '') + ' | Price: ' + (brief && brief.price || ''));
+    L.push('Customer: ' + (brief && brief.customer || '') + ' | Difficulty: ' + (brief && brief.difficulty || ''));
+    L.push('');
+    var f = lastFeedback;
+    if (f && typeof f === 'object') {
+      L.push('RESULT: ' + f.sale_outcome); L.push(f.overall_summary); L.push('');
+      L.push('What went well: ' + f.best_moment); L.push('');
+      (f.steps || []).forEach(function (s) { L.push(s.step + ' [' + s.rating + ']'); L.push('  ' + s.what_happened); L.push('  Next time: ' + s.try_next_time); });
+      L.push('');
+      (f.objections || []).forEach(function (o) { L.push('Objection: ' + o.objection); L.push('  How you handled it: ' + o.how_you_handled_it); L.push('  A stronger answer: ' + o.a_stronger_answer); });
+      L.push(''); L.push('Three things to do next time:');
+      (f.top_three || []).forEach(function (t, i) { L.push('  ' + (i + 1) + '. ' + t); });
+    } else if (f) { L.push(String(f)); }
+    L.push(''); L.push('TRANSCRIPT');
+    lastTurns.forEach(function (t) { L.push((t.who === 'you' ? 'You: ' : 'Customer: ') + t.text); });
+    var blob = new Blob([L.join('\n')], { type: 'text/plain' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'Sales practice - ' + ((brief && brief.team) || 'team').replace(/[^\w -]/g, '') + '.txt';
+    document.body.appendChild(a); a.click(); a.remove();
+  };
+
+  /* ---------- Demo mode (no AI, for checking the page) ---------- */
+  var demoTimer = null;
+  var DEMO_SCRIPT = [
+    ['customer', 'Hello, come in. You wanted to see me?'],
+    ['you', 'Hi, thanks for making time. We are working on a way to help students eat properly without spending hours cooking.'],
+    ['customer', 'Okay. I mean, I cook most days, so I am not sure I need that.'],
+    ['you', 'Tell me about the last time you ran out of food before the end of the month.'],
+    ['customer', 'Honestly, last month. My money ran out around the 24th and I ended up buying takeaways, maybe forty pounds that week.'],
+    ['you', 'For twenty-five pounds we deliver five meals to your flat on Sunday. Would you like to reserve a box? It is a five pound deposit today.'],
+    ['customer', 'Hmm, I do not really know your business yet. How do I know the food will actually come?']
+  ];
+  function demoCall() {
+    $('callTitle').textContent = 'You are on the call (demo)';
+    setStatus('This is a pretend conversation. Press "End the call" at any time.');
+    $('endBtn').disabled = false;
+    started = Date.now(); timerId = setInterval(tick, 1000);
+    var i = 0;
+    (function next() {
+      if (!inCall || i >= DEMO_SCRIPT.length) return;
+      var line = DEMO_SCRIPT[i++], words = line[1].split(/(?= )/), w = 0, base = i * 1000;
+      (function word() {
+        if (!inCall) return;
+        if (w < words.length) { addFrag(line[0], words[w], base + w); w++; demoTimer = setTimeout(word, 90); }
+        else demoTimer = setTimeout(next, 700);
+      })();
+    })();
+    return Promise.resolve();
+  }
+  function demoFeedback() {
+    return new Promise(function (resolve) {
+      setTimeout(function () {
+        resolve({ ok: true, feedback: {
+          sale_outcome: 'Not yet',
+          overall_summary: 'This is sample feedback from demo mode. You opened well and asked about a real past event, which got the customer to tell you what the problem costs them. You then jumped to the price without checking that this is the problem worth solving, and you did not answer the trust objection.',
+          best_moment: 'You asked "Tell me about the last time you ran out of food", which got a specific story and a real number (£40).',
+          steps: [
+            { step: '1. Go and see them', rating: 'Done well', what_happened: 'You said in one sentence why you were there.', try_next_time: 'Keep it this short.' },
+            { step: '2. Find out what their problem is', rating: 'Partly done', what_happened: 'You asked one good question about the last time, then moved on.', try_next_time: 'Ask a follow-up: "What did you do about it, and how often does that happen?"' },
+            { step: '3. Refine the idea', rating: 'Missed', what_happened: 'You did not check whether the last week of the month is the real problem.', try_next_time: 'Say: "So the real issue is that last week. What if we offered a box just for that week?"' },
+            { step: '4. Present the solution', rating: 'Partly done', what_happened: 'You gave the price clearly, but not in the customer\'s words.', try_next_time: 'Say: "You said you spend about £40 on takeaways that week. For £25 you get five meals delivered."' },
+            { step: '5. Ask them to buy', rating: 'Done well', what_happened: 'You asked for a £5 deposit.', try_next_time: 'After you ask, stop talking and wait for the answer.' }
+          ],
+          objections: [
+            { objection: 'How do I know the food will actually come?', how_you_handled_it: 'The call ended before you answered.', a_stronger_answer: '"That is fair. Your deposit is refunded if the box does not arrive by 6pm on Sunday, and here are three students in your building who ordered last week."' }
+          ],
+          top_three: ['Ask one or two more questions about the problem before you present.', 'Repeat the customer\'s own numbers when you give the price.', 'Prepare an answer to the trust objection before your next real meeting.']
+        } });
+      }, 1200);
+    });
+  }
+})();
+</script>
+</body>
+</html>
