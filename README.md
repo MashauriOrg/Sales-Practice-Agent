@@ -10,6 +10,8 @@ This repository also holds a **free copy-and-paste prompt** that does a similar 
 
 ## Contents
 
+- [Run your own copy with your own OpenAI account](#run-your-own-copy-with-your-own-openai-account) (for students who want more or longer calls)
+
 1. [What is in this repository](#1-what-is-in-this-repository)
 2. [What a student sees](#2-what-a-student-sees)
 3. [How it works behind the scenes](#3-how-it-works-behind-the-scenes)
@@ -22,6 +24,40 @@ This repository also holds a **free copy-and-paste prompt** that does a similar 
 10. [The free copy-and-paste prompt](#10-the-free-copy-and-paste-prompt)
 11. [Things to know and common problems](#11-things-to-know-and-common-problems)
 12. [What is deliberately left out of this repository](#12-what-is-deliberately-left-out-of-this-repository)
+
+---
+
+## Run your own copy with your own OpenAI account
+
+**This section is for students and founders** who have used their free voice practice calls and want to make more calls, or longer calls. You can run your own private copy of the practice page. It works in exactly the same way, but the calls are charged to your own OpenAI account, so you decide how many calls you make and how long they last.
+
+### What you need
+
+- A Google account (an ordinary Gmail account is fine). It runs the small script that keeps your OpenAI key safe.
+- An OpenAI developer account at [platform.openai.com](https://platform.openai.com) with a payment card and a little credit. This is separate from a ChatGPT subscription: a ChatGPT Plus plan does not include developer credit.
+- About 20 minutes, and a laptop with Chrome.
+
+### What it will cost you
+
+About $0.05 per minute of conversation, so a 10-minute practice call costs about $0.50, plus one or two cents for the feedback (OpenAI prices, December 2026). $5 of credit is enough for around ten long practice calls. Set a monthly budget in your OpenAI account so you can never spend more than you plan to.
+
+### The steps
+
+1. **Download the two files** from this page: `web/sales_practice.html` and `apps-script/SalesPractice.gs`. (Open each file above, then use the download button.)
+2. **Follow steps 1 to 6 of [Setting it up from scratch](#4-setting-it-up-from-scratch)** below. They show you how to get your OpenAI key, create the Google script, store the key, check it works, publish the script, and paste its address into the page.
+3. **Choose your own limits.** In step 3, as well as `OPENAI_API_KEY`, add these settings (you do not need an access code for your own copy):
+
+   | Setting | Suggested value | What it means |
+   | --- | --- | --- |
+   | `PER_STUDENT_LIMIT` | `100` | How many calls you can make in total. |
+   | `MAX_MINUTES` | `15` | The longest one call can last. |
+   | `DAILY_SESSION_LIMIT` | `10` | The most calls in one day, as a safety cap on spending. |
+
+4. **Open the page.** Double-click the `sales_practice.html` file you saved, so that it opens in Chrome, and allow the microphone when asked. If the page does not connect from your computer, put the file on any free website service that uses `https` (for example Netlify Drop or GitHub Pages) and open it from there.
+
+Keep your OpenAI key private. Do not share the page address of your copy, because anyone who uses it will spend your credit.
+
+If you get stuck, see [Things to know and common problems](#11-things-to-know-and-common-problems).
 
 ---
 
@@ -204,7 +240,7 @@ The script also stores its own counters here (see section 8). Changes to setting
 
 - A call counts **as soon as it connects**, even if the student hangs up after a few seconds. The page warns students about this before they press Start.
 - If OpenAI refuses to start the call (for example because of a problem with the account), the call is given back and does not count.
-- Each student gets `PER_STUDENT_LIMIT` calls in total (2 by default). When they have used them, the page tells them to keep practising with the free copy-and-paste prompt, or to ask the Mashauri team for another call.
+- Each student gets `PER_STUDENT_LIMIT` calls in total (2 by default). When they have used them, the page tells them to keep practising with the free copy-and-paste prompt, or to run their own copy with their own OpenAI account (see [Run your own copy](#run-your-own-copy-with-your-own-openai-account)). The page also mentions this option before the call starts.
 - Across everyone, no more than `DAILY_SESSION_LIMIT` calls can start in one day (60 by default). The day follows the script's time zone (set under Project Settings).
 
 ### What it costs

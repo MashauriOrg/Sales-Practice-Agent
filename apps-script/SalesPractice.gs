@@ -101,7 +101,7 @@ function startSession_(req) {
   if (mine >= mineLimit) {
     lock.releaseLock();
     return { ok: false, error: 'You have used all ' + mineLimit + ' of your voice practice calls. You can keep practising as often as you like ' +
-             'with the copy-and-paste sales practice prompt in your own AI app. If you need another call, ask your Mashauri team.' };
+             'with the free copy-and-paste sales practice prompt in your own AI app.' };
   }
   props.setProperty(key, String(used + 1));
   props.setProperty(sKey, String(mine + 1));

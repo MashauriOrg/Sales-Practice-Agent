@@ -180,7 +180,7 @@ footer .wrap { padding-block: 20px 32px; font-size: 14px; color: var(--steel); }
       <li>Use headphones if you can, and find a quiet spot. The customer can hear you the whole time, so you can interrupt each other like a real conversation.</li>
       <li>Your browser will ask to use your microphone. Please allow it.</li>
       <li>The call lasts up to <strong><span class="maxMin">8</span> minutes</strong>. You can end it sooner.</li>
-      <li>Each person has <strong><span class="perLimit">2</span> voice practice calls</strong> in total, because each call costs money. A call counts as soon as it connects, so get ready before you press Start. For extra practice, use the free copy-and-paste prompt in your own AI app as often as you like.</li>
+      <li>Each person has <strong><span class="perLimit">2</span> voice practice calls</strong> in total, because each call costs money. A call counts as soon as it connects, so get ready before you press Start. For extra practice, use the free copy-and-paste prompt in your own AI app as often as you like. If you would like to make more calls or longer calls, you can set this up with your own OpenAI developer account. <a class="ownLink" href="#" target="_blank" rel="noopener">See how</a>.</li>
       <li>You start the selling meeting. The customer will just say hello.</li>
     </ul>
     <h3>The five steps you will get feedback on</h3>
@@ -254,6 +254,15 @@ footer .wrap { padding-block: 20px 32px; font-size: 14px; color: var(--steel); }
   var params = new URLSearchParams(location.search);
   if (params.get('api')) API_URL = params.get('api');
   var DEMO = params.get('demo') === '1';
+  // Instructions for running your own copy with your own OpenAI account.
+  var OWN_COPY_URL = 'https://github.com/MashauriOrg/Sales-Practice-Agent#run-your-own-copy-with-your-own-openai-account';
+  var OWN_COPY_TEXT = 'If you would like to make more calls or longer calls, you can set this up with your own OpenAI developer account. ';
+  Array.prototype.forEach.call(document.querySelectorAll('.ownLink'), function (a) { a.href = OWN_COPY_URL; });
+  function addOwnCopyLink(box) {
+    box.appendChild(document.createTextNode(' ' + OWN_COPY_TEXT));
+    var a = document.createElement('a'); a.href = OWN_COPY_URL; a.target = '_blank'; a.rel = 'noopener'; a.textContent = 'See how';
+    box.appendChild(a); box.appendChild(document.createTextNode('.'));
+  }
   var STORE = 'mashauri-sales-practice-brief-v1';
 
   var $ = function (id) { return document.getElementById(id); };
@@ -422,6 +431,7 @@ footer .wrap { padding-block: 20px 32px; font-size: 14px; color: var(--steel); }
       cleanup();
       show('ready');
       err($('readyError'), friendly(e));
+      if (/used all/i.test($('readyError').textContent)) addOwnCopyLink($('readyError'));
     });
   };
 
@@ -554,6 +564,7 @@ footer .wrap { padding-block: 20px 32px; font-size: 14px; color: var(--steel); }
     if (callsLeft !== null) {
       cl.textContent = callsLeft > 0 ? 'You have ' + callsLeft + ' voice practice call' + (callsLeft === 1 ? '' : 's') + ' left. Read the feedback and try the free copy-and-paste prompt before you use it.'
                                      : 'That was your last voice practice call. Keep practising as often as you like with the free copy-and-paste prompt in your own AI app.';
+      if (callsLeft <= 0) addOwnCopyLink(cl);
       cl.classList.remove('hidden');
     } else cl.classList.add('hidden');
     show('feedback');
